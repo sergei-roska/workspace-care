@@ -1,0 +1,6 @@
+# Backups
+backups/
+
+# Logs and temporary files
+*.log
+*.tmp
