@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 # organize_downloads.sh
 # Organizes files in a target directory by their extensions using pure bash.
@@ -44,7 +45,7 @@ for file in *; do
     [[ -d "$ext" ]] || mkdir -p "$ext"
 
     # Move the file
-    mv "$file" "$ext/"
+    mv -- "$file" "$ext/"
     printf "Moved '%s' to '%s/'\n" "$file" "$ext"
 done
 

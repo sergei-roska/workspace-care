@@ -1,10 +1,12 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 # Backup script to archive workspace configuration.
 
 # Source the common library
-source "$(dirname "$0")/lib/common.sh"
+SCRIPT_DIR="${BASH_SOURCE[0]%/*}"
+source "$SCRIPT_DIR/lib/common.sh"
 
-backup_dir="$(dirname "$0")/../backups"
+backup_dir="$SCRIPT_DIR/../backups"
 mkdir -p "$backup_dir"
 
 timestamp=$(get_current_date "%Y%m%d_%H%M%S")
@@ -16,7 +18,7 @@ log_info "Creating workspace backup at $backup_file..."
 include_dirs=("scripts" "prompts")
 
 # Navigate to project root
-cd "$(dirname "$0")/.." || exit
+cd "$SCRIPT_DIR/.." || exit 1
 
 # Create the archive
 if check_bin "tar"; then

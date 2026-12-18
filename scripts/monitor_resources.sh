@@ -1,8 +1,10 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 # Resource monitor using Pure Bash techniques.
 
 # Source the common library
-source "$(dirname "$0")/lib/common.sh"
+SCRIPT_DIR="${BASH_SOURCE[0]%/*}"
+source "$SCRIPT_DIR/lib/common.sh"
 
 log_info "Gathering Resource Statistics..."
 
@@ -15,10 +17,14 @@ get_mem_info
 printf -- "--------------------------------\n"
 
 # Disk usage - using 'df' as it's the most reliable across systems, 
-# but filtering for the current workspace's partition.
+# parsed in pure bash without awk.
 if check_bin "df"; then
     printf "Disk Usage (Home):\n"
-    df -h /home | awk 'NR==2 {printf "Used: %s, Free: %s, Cap: %s\n", $3, $4, $5}'
+    {
+        read -r _
+        read -r _ _ used avail pcent _
+    } < <(df -h /home)
+    printf "Used: %s, Free: %s, Cap: %s\n" "$used" "$avail" "$pcent"
 fi
 
 printf -- "================================\n"

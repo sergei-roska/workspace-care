@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 # sys_monitor.sh
 # A lightweight system monitor reading directly from /proc
@@ -14,10 +15,10 @@ if read -r uptime_sec _ < /proc/uptime; then
     uptime_sec="${uptime_sec%%.*}"
     
     # Simple math to format uptime
-    ((days=uptime_sec/86400))
-    ((hours=(uptime_sec%86400)/3600))
-    ((mins=(uptime_sec%3600)/60))
-    ((secs=uptime_sec%60))
+    days=$((uptime_sec / 86400))
+    hours=$(( (uptime_sec % 86400) / 3600 ))
+    mins=$(( (uptime_sec % 3600) / 60 ))
+    secs=$((uptime_sec % 60))
 
     printf "Uptime: %d days, %02d:%02d:%02d\n" "$days" "$hours" "$mins" "$secs"
 fi
