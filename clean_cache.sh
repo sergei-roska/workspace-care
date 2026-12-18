@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 # clean_cache.sh
 # Cleans specified directories safely using bash array and parameter expansion.
@@ -53,7 +54,7 @@ for dir in "${directories[@]}"; do
         for item in *; do
             # Safety check: avoid deleting . or ..
             [[ "$item" == "." || "$item" == ".." ]] && continue
-            rm -rf "$item"
+            rm -rf -- "$item"
         done
     )
 
