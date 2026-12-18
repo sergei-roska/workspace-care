@@ -31,6 +31,10 @@ A collection of lightweight, pure-bash scripts for maintaining an efficient Ubun
    ```bash
    bash scripts/backup_config.sh
    ```
+7. **Configure dual Git & SSH identities (Work in `~/Projects`, Personal in `~/Workspace`)**:
+   ```bash
+   bash scripts/setup_git_ssh.sh
+   ```
 
 ## Directory Structure
 - `scripts/`: Pure bash scripts for system care.
