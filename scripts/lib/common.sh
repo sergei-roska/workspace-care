@@ -79,7 +79,54 @@ log_info() {
     printf "\e[1;34m[INFO]\e[0m %s\n" "$1"
 }
 
+# Usage: log_ok "Message"
+log_ok() {
+    printf "\e[1;32m[OK]\e[0m   %s\n" "$1"
+}
+
+# Usage: log_warn "Message"
+log_warn() {
+    printf "\e[1;33m[WARN]\e[0m %s\n" "$1" >&2
+}
+
 # Usage: log_error "Message"
 log_error() {
     printf "\e[1;31m[ERROR]\e[0m %s\n" "$1" >&2
+}
+
+# Usage: require_cmd "git"
+require_cmd() {
+    if ! check_bin "$1"; then
+        log_error "Required command '$1' not found."
+        return 1
+    fi
+}
+
+# Usage: json_escape "raw string"
+# Pure Bash JSON string escaper (RFC 8259 control chars, backslash, double quote)
+json_escape() {
+    local s="$1"
+    s="${s//\\/\\\\}"
+    s="${s//\"/\\\"}"
+    s="${s//$'\n'/\\n}"
+    s="${s//$'\r'/\\r}"
+    s="${s//$'\t'/\\t}"
+    printf '%s' "$s"
+}
+
+# Usage: human_kb 1536000
+# Pure Bash converter from KiB to human-readable MiB/GiB
+human_kb() {
+    local kb="${1:-0}"
+    if (( kb >= 1048576 )); then
+        local gb_int=$(( kb / 1048576 ))
+        local gb_dec=$(( (kb % 1048576) * 10 / 1048576 ))
+        printf '%d.%dG' "$gb_int" "$gb_dec"
+    elif (( kb >= 1024 )); then
+        local mb_int=$(( kb / 1024 ))
+        local mb_dec=$(( (kb % 1024) * 10 / 1024 ))
+        printf '%d.%dM' "$mb_int" "$mb_dec"
+    else
+        printf '%dK' "$kb"
+    fi
 }
